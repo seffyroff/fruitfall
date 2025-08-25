@@ -1,0 +1,30 @@
+local pos = vmath.vector3(200, 200, 0)
+local vel = vmath.vector3(160, 0, 0)
+local bounds = vmath.vector4(16, 16, 624, 344) -- minx,miny,maxx,maxy
+
+function init(self)
+  msg.post(".", "acquire_input_focus")
+end
+
+local function bounce(axis)
+  vel[axis] = -vel[axis]
+end
+
+function update(self, dt)
+  pos = pos + vel * dt
+  if pos.x < bounds.x or pos.x > bounds.z then bounce("x") end
+  if pos.y < bounds.y or pos.y > bounds.w then bounce("y") end
+  go.set_position(pos, msg.url("main:/ball"))
+end
+
+function on_input(self, action_id, action)
+  if action.pressed then
+    if action_id == hash("touch") or action_id == hash("mouse_left") then
+      bounce("x")
+    elseif action_id == hash("up") then vel.y = math.abs(vel.y) + 40
+    elseif action_id == hash("down") then vel.y = -math.abs(vel.y) - 40
+    elseif action_id == hash("left") then vel.x = -math.abs(vel.x) - 40
+    elseif action_id == hash("right") then vel.x = math.abs(vel.x) + 40
+    end
+  end
+end

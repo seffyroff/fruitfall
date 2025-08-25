@@ -1,0 +1,21 @@
+name: "main"
+instances {
+  id: "ball"
+  prototype: "/builtins/go/sprite.go"
+  position { x: 200.0 y: 200.0 z: 0.0 }
+  rotation { x: 0.0 y: 0.0 z: 0.0 w: 1.0 }
+  component_properties {
+    id: "sprite"
+    property_id: "image"
+    value: "/main/sprite.atlas"
+  }
+  component_properties {
+    id: "sprite"
+    property_id: "default_animation"
+    value: "dot"
+  }
+  components {
+    id: "script"
+    component: "/main/main.script"
+  }
+}
